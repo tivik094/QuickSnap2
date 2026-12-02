@@ -14,6 +14,8 @@ echo "🛑 Останавливаем старый процесс..."
 killall -9 QuickSnap2 2>/dev/null || true
 
 echo "📦 Подготавливаем бандл $APP_PATH..."
+echo "🗑 Удаляем предыдущие версии из /Applications..."
+rm -rf /Applications/QuickSnap*.app
 mkdir -p "$APP_PATH/Contents/MacOS"
 mkdir -p "$APP_PATH/Contents/Resources"
 cp "$PROJ_DIR/Resources/Info.plist" "$APP_PATH/Contents/Info.plist"
@@ -40,7 +42,7 @@ codesign --force --deep --sign "QuickSnapDev" "$APP_PATH"
 
 if [[ " $* " == *" --dmg "* ]]; then
     echo "📦 Запускаем сборку DMG-образа..."
-    "$PROJ_DIR/release_dmg.sh"
+    "PROJ_DIR/Scripts/release_dmg.sh"
 fi
 
 echo "🚀 Запускаем QuickSnap 2.3..."

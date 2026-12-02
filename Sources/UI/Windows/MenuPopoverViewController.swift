@@ -17,7 +17,6 @@ final class MenuPopoverViewController: NSViewController {
 
     override func loadView() {
         let root = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 316, height: 348))
-        root.appearance = NSAppearance(named: .darkAqua)
         self.view = root
         rebuildUI()
 
@@ -40,6 +39,7 @@ final class MenuPopoverViewController: NSViewController {
         let width: CGFloat = 316
         let height: CGFloat = 348
 
+        root.appearance = NSAppearance(named: .darkAqua)
         root.wantsLayer = true
         root.layer?.cornerRadius = 13
         root.layer?.masksToBounds = true
@@ -94,7 +94,7 @@ final class MenuPopoverViewController: NSViewController {
         settingsBtn.toolTip = "Настройки"
         root.addSubview(settingsBtn)
 
-        // 3 кнопки действий (ровная целочисленная сетка 92 pt)
+        // 3 кнопки действий (ровная сетка, всё строго по центру)
         let gap: CGFloat = tokens.isClassic ? 0 : 8
         let totalInnerW: CGFloat = width - 24
         let colW: CGFloat = floor((totalInnerW - gap * 2) / 3)
@@ -152,11 +152,11 @@ final class MenuPopoverViewController: NSViewController {
         root.addSubview(topSep)
 
         // Заголовок секции недавних снимков
-        let recentHeader = NSTextField.makeLabel("Недавние снимки", size: 11.5, weight: .medium, color: NSColor.white.withAlphaComponent(0.6))
+        let recentHeader = NSTextField.makeLabel("Недавние снимки", size: 11.5, weight: .medium, color: NSColor.white.withAlphaComponent(0.75))
         recentHeader.frame = NSRect(x: 16, y: actionsY - 30, width: 160, height: 16)
         root.addSubview(recentHeader)
 
-        // Прокручиваемая сетка до 18 недавних снимков
+        // Прокручиваемая сетка до 18 недавних снимков (без полосы скролла справа)
         self.recentURLs = ScreenshotWatcher.shared.recentScreenshots(limit: 18)
         let scrollTopY: CGFloat = actionsY - 36
         let scrollBottomY: CGFloat = 52
@@ -169,10 +169,8 @@ final class MenuPopoverViewController: NSViewController {
             root.addSubview(emptyLabel)
         } else {
             let scrollView = NSScrollView(frame: NSRect(x: 16, y: scrollBottomY, width: scrollWidth, height: scrollHeight))
-            scrollView.hasVerticalScroller = true
+            scrollView.hasVerticalScroller = false
             scrollView.hasHorizontalScroller = false
-            scrollView.autohidesScrollers = false
-            scrollView.scrollerStyle = .overlay
             scrollView.drawsBackground = false
 
             let cols = 3
@@ -212,7 +210,7 @@ final class MenuPopoverViewController: NSViewController {
             loadThumbnailsAsync(maxPixelSize: Int(max(thumbW, thumbH) * 2))
         }
 
-        // Нижняя панель: чистый горизонтальный разделитель без вложенных рамок
+        // Нижняя панель
         let bottomSep = NSView(frame: NSRect(x: 0, y: 46, width: width, height: 1))
         bottomSep.wantsLayer = true
         bottomSep.layer?.backgroundColor = NSColor.white.withAlphaComponent(0.10).cgColor
@@ -375,9 +373,9 @@ final class MenuPopoverViewController: NSViewController {
         let keycap = NSView(frame: NSRect(x: floor((frame.width - keycapW) / 2), y: 5, width: keycapW, height: 16))
         keycap.wantsLayer = true
         keycap.layer?.cornerRadius = 4
-        keycap.layer?.backgroundColor = NSColor.white.withAlphaComponent(0.10).cgColor
+        keycap.layer?.backgroundColor = NSColor.white.withAlphaComponent(0.08).cgColor
 
-        let sLabel = NSTextField.makeLabel(shortcut, size: 10.5, weight: .medium, color: NSColor.white.withAlphaComponent(0.80))
+        let sLabel = NSTextField.makeLabel(shortcut, size: 10.5, weight: .medium, color: NSColor.white.withAlphaComponent(0.72))
         sLabel.alignment = .center
         sLabel.frame = NSRect(x: 0, y: 1, width: keycapW, height: 14)
         keycap.addSubview(sLabel)
@@ -445,7 +443,7 @@ private final class ThumbnailTileButton: NSButton {
     }
 
     override func mouseEntered(with event: NSEvent) {
-        layer?.borderColor = NSColor.white.withAlphaComponent(0.65).cgColor
+        layer?.borderColor = NSColor.white.cgColor
     }
 
     override func mouseExited(with event: NSEvent) {
